@@ -204,11 +204,7 @@ export function InvoicePreview({ invoice, settings, language, previewRef }: Invo
             <div style={{ borderTop: '2px solid #e2e8f0', marginTop: '12px', paddingTop: '12px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: '15px', fontWeight: '700', color: '#1e293b' }}>{totalLabel}</span>
-                <span style={{
-                  fontSize: '20px', fontWeight: '800', color: '#4c1d95',
-                  background: 'linear-gradient(135deg, #4c1d95, #6d28d9)',
-                  WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'
-                }}>
+                <span style={{ fontSize: '20px', fontWeight: '800', color: '#6d28d9' }}>
                   {formatCurrency(invoice.total, invoice.currency, language)}
                 </span>
               </div>

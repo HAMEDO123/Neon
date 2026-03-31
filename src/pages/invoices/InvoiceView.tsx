@@ -97,10 +97,8 @@ export function InvoiceView() {
       </div>
 
       {/* Invoice Preview */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden print-area">
-        <div ref={previewRef}>
-          <InvoicePreview invoice={invoice} settings={settings} language={language} />
-        </div>
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm print-area overflow-hidden">
+        <InvoicePreview invoice={invoice} settings={settings} language={language} previewRef={previewRef} />
       </div>
 
       <ConfirmModal

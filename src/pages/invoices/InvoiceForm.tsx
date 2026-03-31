@@ -156,8 +156,8 @@ export function InvoiceForm() {
       {showPreview ? (
         // Preview Mode
         <div className="space-y-4">
-          <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" ref={previewRef}>
-            <InvoicePreview invoice={form} settings={settings} language={language} />
+          <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <InvoicePreview invoice={form} settings={settings} language={language} previewRef={previewRef} />
           </div>
           <div className="flex items-center gap-3 justify-end no-print">
             <Button variant="outline" size="sm" onClick={() => window.print()}>

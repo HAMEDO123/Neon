@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Plus, Search, Eye, Edit2, Trash2, Copy, Download,
@@ -33,7 +33,18 @@ export function InvoiceList() {
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [exportingId, setExportingId] = useState<string | null>(null);
   const [exportInvoice, setExportInvoice] = useState<Invoice | null>(null);
-  const exportRef = React.useRef<HTMLDivElement>(null);
+  const exportRef = useRef<HTMLDivElement>(null);
+
+  // Trigger PDF export after the hidden element is mounted in the DOM
+  useEffect(() => {
+    if (!exportInvoice || !exportRef.current) return;
+    exportToPDF(exportRef.current, `${exportInvoice.number}.pdf`)
+      .catch(() => {})
+      .finally(() => {
+        setExportingId(null);
+        setExportInvoice(null);
+      });
+  }, [exportInvoice]);
 
   const filtered = useMemo(() => {
     let data = [...invoices];
@@ -90,17 +101,9 @@ export function InvoiceList() {
     updateSettings({ nextInvoiceNumber: settings.nextInvoiceNumber + 1 });
   };
 
-  const handleExportPDF = async (inv: Invoice) => {
+  const handleExportPDF = (inv: Invoice) => {
     setExportingId(inv.id);
-    setExportInvoice(inv);
-    await new Promise((r) => setTimeout(r, 300));
-    if (exportRef.current) {
-      try {
-        await exportToPDF(exportRef.current, `${inv.number}.pdf`);
-      } catch {}
-    }
-    setExportingId(null);
-    setExportInvoice(null);
+    setExportInvoice(inv); // triggers useEffect after DOM renders
   };
 
   return (
@@ -231,12 +234,16 @@ export function InvoiceList() {
         )}
       </div>
 
-      {/* Hidden PDF Preview */}
+      {/* Hidden PDF render target — off-screen, fixed so html2canvas can capture it */}
       {exportInvoice && (
-        <div style={{ position: 'absolute', left: '-9999px', top: 0, width: '794px' }}>
-          <div ref={exportRef}>
-            <InvoicePreview invoice={exportInvoice} settings={settings} language={language} />
-          </div>
+        <div
+          ref={exportRef}
+          style={{
+            position: 'fixed', left: '-9999px', top: 0,
+            width: '794px', background: '#fff', zIndex: -1,
+          }}
+        >
+          <InvoicePreview invoice={exportInvoice} settings={settings} language={language} />
         </div>
       )}
 

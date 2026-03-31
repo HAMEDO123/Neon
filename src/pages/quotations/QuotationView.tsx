@@ -131,10 +131,8 @@ export function QuotationView() {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden print-area">
-        <div ref={previewRef}>
-          <QuotationPreview quotation={quotation} settings={settings} language={language} />
-        </div>
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm print-area overflow-hidden">
+        <QuotationPreview quotation={quotation} settings={settings} language={language} previewRef={previewRef} />
       </div>
 
       <ConfirmModal

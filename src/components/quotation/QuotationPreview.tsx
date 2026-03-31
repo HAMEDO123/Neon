@@ -191,11 +191,7 @@ export function QuotationPreview({ quotation, settings, language, previewRef }: 
             <div style={{ borderTop: '2px solid #e2e8f0', marginTop: '12px', paddingTop: '12px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: '15px', fontWeight: '700', color: '#1e293b' }}>{t(language, 'grandTotal')}</span>
-                <span style={{
-                  fontSize: '20px', fontWeight: '800',
-                  background: 'linear-gradient(135deg, #0f172a, #1d4ed8)',
-                  WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'
-                }}>
+                <span style={{ fontSize: '20px', fontWeight: '800', color: '#1d4ed8' }}>
                   {formatCurrency(quotation.total, quotation.currency, language)}
                 </span>
               </div>

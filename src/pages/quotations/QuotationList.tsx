@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Plus, Search, Eye, Edit2, Trash2, Copy, Download,
@@ -37,7 +37,18 @@ export function QuotationList() {
   const [convertId, setConvertId] = useState<string | null>(null);
   const [exportingId, setExportingId] = useState<string | null>(null);
   const [exportQuotation, setExportQuotation] = useState<Quotation | null>(null);
-  const exportRef = React.useRef<HTMLDivElement>(null);
+  const exportRef = useRef<HTMLDivElement>(null);
+
+  // Trigger PDF export after hidden element mounts
+  useEffect(() => {
+    if (!exportQuotation || !exportRef.current) return;
+    exportToPDF(exportRef.current, `${exportQuotation.number}.pdf`)
+      .catch(() => {})
+      .finally(() => {
+        setExportingId(null);
+        setExportQuotation(null);
+      });
+  }, [exportQuotation]);
 
   const filtered = useMemo(() => {
     let data = [...quotations];
@@ -123,17 +134,9 @@ export function QuotationList() {
     navigate(`/invoices/${newInvoice.id}`);
   };
 
-  const handleExportPDF = async (q: Quotation) => {
+  const handleExportPDF = (q: Quotation) => {
     setExportingId(q.id);
-    setExportQuotation(q);
-    await new Promise((r) => setTimeout(r, 300));
-    if (exportRef.current) {
-      try {
-        await exportToPDF(exportRef.current, `${q.number}.pdf`);
-      } catch {}
-    }
-    setExportingId(null);
-    setExportQuotation(null);
+    setExportQuotation(q); // triggers useEffect after DOM renders
   };
 
   return (
@@ -266,12 +269,16 @@ export function QuotationList() {
         )}
       </div>
 
-      {/* Hidden PDF area */}
+      {/* Hidden PDF render target */}
       {exportQuotation && (
-        <div style={{ position: 'absolute', left: '-9999px', top: 0, width: '794px' }}>
-          <div ref={exportRef}>
-            <QuotationPreview quotation={exportQuotation} settings={settings} language={language} />
-          </div>
+        <div
+          ref={exportRef}
+          style={{
+            position: 'fixed', left: '-9999px', top: 0,
+            width: '794px', background: '#fff', zIndex: -1,
+          }}
+        >
+          <QuotationPreview quotation={exportQuotation} settings={settings} language={language} />
         </div>
       )}
 
