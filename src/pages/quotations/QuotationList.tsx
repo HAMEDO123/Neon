@@ -271,14 +271,8 @@ export function QuotationList() {
 
       {/* Hidden PDF render target */}
       {exportQuotation && (
-        <div
-          ref={exportRef}
-          style={{
-            position: 'fixed', left: '-9999px', top: 0,
-            width: '794px', background: '#fff', zIndex: -1,
-          }}
-        >
-          <QuotationPreview quotation={exportQuotation} settings={settings} language={language} />
+        <div style={{ position: 'fixed', left: '-9999px', top: 0, width: '794px', zIndex: -1 }}>
+          <QuotationPreview quotation={exportQuotation} settings={settings} language={language} previewRef={exportRef} />
         </div>
       )}
 

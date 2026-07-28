@@ -51,8 +51,8 @@ function emptyInvoice(num: string, settings: any): Invoice {
 }
 
 export function InvoiceForm() {
-  const { id } = useParams<{ id: string }>();
-  const isNew = id === 'new';
+  const { id } = useParams<{ id?: string }>();
+  const isNew = !id;
   const { invoices, addInvoice, updateInvoice } = useInvoiceStore();
   const { settings, language, getNextInvoiceNumber, updateSettings } = useSettingsStore();
   const navigate = useNavigate();

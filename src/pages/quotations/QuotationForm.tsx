@@ -53,8 +53,8 @@ function emptyQuotation(num: string, settings: any): Quotation {
 }
 
 export function QuotationForm() {
-  const { id } = useParams<{ id: string }>();
-  const isNew = id === 'new';
+  const { id } = useParams<{ id?: string }>();
+  const isNew = !id;
   const { quotations, addQuotation, updateQuotation } = useQuotationStore();
   const { settings, language, getNextQuotationNumber, updateSettings } = useSettingsStore();
   const navigate = useNavigate();

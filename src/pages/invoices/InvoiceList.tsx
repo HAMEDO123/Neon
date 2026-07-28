@@ -234,16 +234,10 @@ export function InvoiceList() {
         )}
       </div>
 
-      {/* Hidden PDF render target — off-screen, fixed so html2canvas can capture it */}
+      {/* Hidden PDF render target */}
       {exportInvoice && (
-        <div
-          ref={exportRef}
-          style={{
-            position: 'fixed', left: '-9999px', top: 0,
-            width: '794px', background: '#fff', zIndex: -1,
-          }}
-        >
-          <InvoicePreview invoice={exportInvoice} settings={settings} language={language} />
+        <div style={{ position: 'fixed', left: '-9999px', top: 0, width: '794px', zIndex: -1 }}>
+          <InvoicePreview invoice={exportInvoice} settings={settings} language={language} previewRef={exportRef} />
         </div>
       )}
 
